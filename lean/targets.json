@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-204707-3123-MutuallyOrthogonalCellularAutomataGiveStrengthThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the automata in the assumptions below, form the binary array $A$ with one row for every input $x\\in\\mathbb F_2^{2b}$. Index the $kb$ columns by $(i,j)$, with one column for each output position $j$ of each automaton $F_i$. Set\n$$A_{x,(i,j)}=F_i(x)_j.$$\n\nDoes $A$ always have strength at least three? That is, for any three distinct columns, does each pattern $v\\in\\mathbb F_2^3$ occur in exactly $2^{2b}/2^3$ rows of their projection? If $kb<3$, the three-column condition is vacuous.",
+          "title": "Do mutually orthogonal cellular automata always give a binary orthogonal array of strength at least three?",
+          "value": "By Lemma 1 of the source, uniformity in every three columns gives correlation immunity of order at least three for the Boolean functions constructed from these arrays."
+        },
+        "zh": {
+          "statement": "用下述自动机构造二元阵列 $A$。对每个输入 $x\\in\\mathbb F_2^{2b}$ 各设一行。$kb$ 列以 $(i,j)$ 为指标，每列对应一个自动机 $F_i$ 的一个输出位置 $j$。令\n$$A_{x,(i,j)}=F_i(x)_j.$$\n\n$A$ 的强度是否总是至少为三？也就是说，任取互不相同的三列，投影到这三列后，每个模式 $v\\in\\mathbb F_2^3$ 是否都恰好出现于 $2^{2b}/2^3$ 行？若 $kb<3$，则没有三列可供选取，该条件自动成立。",
+          "title": "相互正交的元胞自动机所生成的二元正交阵列，强度总是至少为三吗？",
+          "value": "由原文引理 1，任意三列上的均匀性保证以这些阵列的行向量集合为支撑集的布尔函数具有至少三阶相关免疫性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Luca Mariot",
+          "Luca Manzoni"
+        ],
+        "locator": "arXiv:2207.08280v1, Section 5, page 12, first research direction, the unnumbered sentence proposing the strength-three refinement of Lemma 3.",
+        "path": "README.md",
+        "prior_credit": "Luca Mariot and Luca Manzoni established strength two in Lemma 3 and posed the strength-three question in Section 5. The later Lean proof appears in Trureturing as theorem result.",
+        "revision": "546437cbb39d34ab8d8860cd4bb45ceb26288399",
+        "sha256": "52fe5557fcf058bf2f9ed84aabd38c9fbef7c1adb0be673958ec14930536ea52"
+      },
+      "state": "preparing",
+      "target_digest": "b51ee01b37f3fcb49845739108c56caf54049f001491ae7cd7c2bd00103e16f5"
+    }
+  }
 }
