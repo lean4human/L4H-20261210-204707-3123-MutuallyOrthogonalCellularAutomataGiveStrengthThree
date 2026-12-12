@@ -24,6 +24,30 @@
           "value": "由原文引理 1，任意三列上的均匀性保证以这些阵列的行向量集合为支撑集的布尔函数具有至少三阶相关免疫性。"
         }
       },
+      "review": {
+        "boundary_cases": "When there are fewer than three columns, there is no injective triple selection. Half-length one has an empty interior. With fewer than two automata the pairwise premise is vacuous.",
+        "correspondence": {
+          "conclusion": "For each choice of three different columns of the full array, all eight binary patterns occur equally often, with each count equal to the total number of rows divided by eight.",
+          "correspondence": "Finite rule indices and output-position indices give column pairs. The subtype of full input vectors that match a given pattern records its row fiber and implements the exact count.",
+          "definitions": "Definition One gives the no-boundary map. Page seven defines bipermutivity and orthogonality. Equation Seven and the orthogonal-array definition on page six specify the rows, columns, and pattern counts.",
+          "hypotheses": "The construction uses positive half-length, binary bipermutive rules with arbitrary central Boolean functions, and orthogonality for each pair of distinct rules.",
+          "reviewer": "site-review-SMfWLbfUKOh_9TssxSYwyIFZOFZtzPxGtg6eIptvAvc",
+          "scope": "The target addresses the explicitly posed strength-three refinement of Lemma Three. Lemma One connects it to the first research direction’s correlation-immunity question. Expurgation is the second research direction.",
+          "source_statement": "The first research direction in Section Five on page twelve of the July 2022 first arXiv version explicitly asks whether the array of Equation Seven always has strength at least three."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines all problem-specific operations within the proposition. The historical solution reference points to the pinned Trureturing theorem.",
+        "domains": "The proposition ranges over natural half-lengths and family sizes. The half-length is positive. Inputs, local windows, output vectors and patterns are finite tuples over the two-element field.",
+        "evidence": {
+          "audit_sha256": "b3bf22cb591e7f1f963a6790971d358b63e50e357dbb97194b019f5152b0c110",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a6fcb5f4194c2a3511aadcad083ca92e8e3a1b2ed80a07a529f5dc789624a309"
+        },
+        "nonvacuity": "The diameter-three example on page eight supplies an orthogonal pair with half-length two, four columns and sixteen rows, so the conclusion makes a genuine count prediction.",
+        "preparer": "site-publication-546437cbb39d34ab8d8860cd4bb45ceb26288399",
+        "reviewer": "site-review-SMfWLbfUKOh_9TssxSYwyIFZOFZtzPxGtg6eIptvAvc",
+        "source_sha256": "52fe5557fcf058bf2f9ed84aabd38c9fbef7c1adb0be673958ec14930536ea52",
+        "target_digest": "b51ee01b37f3fcb49845739108c56caf54049f001491ae7cd7c2bd00103e16f5"
+      },
       "source": {
         "authors": [
           "Luca Mariot",
@@ -35,7 +59,7 @@
         "revision": "546437cbb39d34ab8d8860cd4bb45ceb26288399",
         "sha256": "52fe5557fcf058bf2f9ed84aabd38c9fbef7c1adb0be673958ec14930536ea52"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b51ee01b37f3fcb49845739108c56caf54049f001491ae7cd7c2bd00103e16f5"
     }
   }
