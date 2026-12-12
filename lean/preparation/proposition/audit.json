@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero half-length is excluded by the no-boundary definition. An empty rule family satisfies the three-column assertion vacuously.",
+      "clause": "parameters",
+      "conclusion": "The resulting statement ranges over every admissible half-length and every family size in the paper’s array construction.",
+      "definitions": "The half-length is the diameter minus one. The input has two halves of that length, and its coordinates start at zero in Lean.",
+      "dependencies": "Definition One and the construction preceding Equation Seven fix the input length, output length and diameter.",
+      "hypotheses": "The only numerical parameter hypothesis is positivity of the half-length. The paper requires the diameter to fit into the input.",
+      "nonvacuity": "The paper’s diameter-three example has two rules, half-length two and four columns, so a triple selection exists.",
+      "quantifiers": "The proposition universally quantifies over both natural-number parameters and all families of local rules indexed by the family size.",
+      "scope_and_credit": "Mariot and Manzoni specify these parameters in the external source. Natural-number indices in Lean change the indexing convention only.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At half-length one the interior vector is empty and its function is a constant. The two endpoint bits still appear.",
+      "clause": "bipermutive-rules",
+      "conclusion": "The first conjunct of the Lean premise is exactly the displayed local-rule identity for each member of the indexed family.",
+      "definitions": "The local rule is a two-element-field sum of the first bit, an arbitrary function of the interior bits, and the last bit.",
+      "dependencies": "The source’s definition of bipermutive local rules on page seven fixes the endpoint and central terms.",
+      "hypotheses": "The positive half-length makes the endpoint positions distinct. The field is the two-element field and addition is XOR.",
+      "nonvacuity": "The two rules in the paper’s diameter-three example realize the identity with a zero function and an interior-coordinate projection.",
+      "quantifiers": "For every rule index there exists a central Boolean function such that the identity holds for every local input.",
+      "scope_and_credit": "The source explicitly passes from linear rules in earlier work to generic bipermutive rules. The central function remains arbitrary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first start is zero and the last window ends at the final input coordinate. There is no wraparound or padding.",
+      "clause": "no-boundary-window",
+      "conclusion": "The Lean local function computes the same one-step map and yields exactly one bit for each of the available output positions.",
+      "definitions": "The local positions run from zero to the half-length, so the window begins at the output index and contains the diameter many inputs.",
+      "dependencies": "Definition One and Equation Five give the sliding window convention. The text after Equation Five explains the no-boundary convention.",
+      "hypotheses": "Every output index is below the half-length, so its last window coordinate is below twice the half-length.",
+      "nonvacuity": "At half-length one the unique output is the local rule evaluated on the two input coordinates.",
+      "quantifiers": "The definition takes each full input and each output position of a selected rule, and applies the rule to all positions in its window.",
+      "scope_and_credit": "The local rule and one-step automaton follow the definitions in Mariot and Manzoni. The Lean definition uses zero-based indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With fewer than two rules, the condition on distinct rule indices is vacuous. Inputs that agree in one half can still be distinct cells.",
+      "clause": "pairwise-orthogonality",
+      "conclusion": "Distinct cells in the superposed Latin squares yield distinct output pairs. The input and ordered output-pair types have equal cardinality.",
+      "definitions": "Appending the left and right halves identifies a Latin square cell with the full input to the two automata.",
+      "dependencies": "Equation Six defines orthogonality of the Latin squares. Page seven gives the two-half indexing and the definition of a MOCA family.",
+      "hypotheses": "The second conjunct assumes this injectivity for each pair of distinct automata. Bipermutivity is the separate first conjunct.",
+      "nonvacuity": "The source exhibits the orthogonal diameter-three pair from rules ninety and one hundred fifty on page eight.",
+      "quantifiers": "For any distinct rule indices and any distinct ordered pairs of input halves, the ordered pair of full outputs must differ.",
+      "scope_and_credit": "The premise uses the source’s orthogonal Latin squares condition and allows arbitrary bipermutive families satisfying it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every input contributes a row, including inputs with coinciding complete output rows in a single-rule family.",
+      "clause": "array-rows-and-columns",
+      "conclusion": "The Lean fiber predicate evaluates exactly the entry of the juxtaposed array for the selected column and input row.",
+      "definitions": "An array entry is obtained by evaluating the corresponding rule’s automaton on the row input and selecting its output coordinate.",
+      "dependencies": "Equation Seven juxtaposes the output blocks in each row, and the preceding paragraph specifies the row and column counts.",
+      "hypotheses": "The array is constructed under the bipermutive and pairwise orthogonality premises from the previous clauses.",
+      "nonvacuity": "With the four columns of the source’s diameter-three example, an injective selection of three columns is available.",
+      "quantifiers": "All input vectors index rows. Each column pairs a rule index with a position in that rule’s output.",
+      "scope_and_credit": "The array is the full construction in the source’s first research direction. The row-removal problem is posed separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fewer than three columns give no such projection. When a family admits a triple, the half-length is at least two, since half-length one allows at most one mutually orthogonal bipermutive rule.",
+      "clause": "strength-three",
+      "conclusion": "The cardinality equality gives exactly the number of rows divided by eight for each of the eight patterns.",
+      "definitions": "The subtype consists of input rows whose three individual entries match the three coordinates of the specified pattern.",
+      "dependencies": "Page six defines strength by uniform pattern frequency. Section Five asks for strength at least three, and Equation Seven fixes the array.",
+      "hypotheses": "After choosing an admissible MOCA family, the only condition on the three selected columns is pairwise distinctness.",
+      "nonvacuity": "The paper’s diameter-three orthogonal pair gives sixteen input rows and four columns. The statement requires two matches per pattern for each triple.",
+      "quantifiers": "The conclusion holds for every injectively ordered choice of three columns and for every ordered binary pattern of length three.",
+      "scope_and_credit": "Mariot and Manzoni posed this precise refinement of their Lemma Three. The fixed Trureturing result proves it for all admissible families.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a6fcb5f4194c2a3511aadcad083ca92e8e3a1b2ed80a07a529f5dc789624a309",
+  "repository": "lean4human/L4H-20261210-204707-3123-MutuallyOrthogonalCellularAutomataGiveStrengthThree",
+  "reviewer_operation": "site-review-SMfWLbfUKOh_9TssxSYwyIFZOFZtzPxGtg6eIptvAvc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchors cover Definition One, the bipermutive and pairwise orthogonality requirements, the full array of Equation Seven, and the universal fiber count at strength three. The original question is explicitly posed in Section Five on page twelve by Mariot and Manzoni. The paper’s equivalent array-to-function argument explains the motivation for three or more variables with distinct rows. The separately proposed expurgation optimization has its own premise and requested output.",
+  "source_digest": "52fe5557fcf058bf2f9ed84aabd38c9fbef7c1adb0be673958ec14930536ea52",
+  "target_id": "proposition"
+}
