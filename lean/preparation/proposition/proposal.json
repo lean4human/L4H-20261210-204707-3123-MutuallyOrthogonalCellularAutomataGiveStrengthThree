@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $b\\ge 1$ be an integer and let $k\\in\\mathbb N$. Work over $\\mathbb F_2$ with coordinates indexed from zero.",
+      "id": "parameters",
+      "lean_fragment": "∀ (b k : ℕ) (rules : Fin k → (Fin (b + 1) → ZMod 2) → ZMod 2),\n    0 < b →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $0\\le i<k$, let $f_i\\colon\\mathbb F_2^{b+1}\\to\\mathbb F_2$ be a bipermutive local rule of diameter $d=b+1$. Thus there is a map $\\phi_i\\colon\\mathbb F_2^{b-1}\\to\\mathbb F_2$ such that\n$$f_i(y_0,\\ldots,y_b)=y_0+\\phi_i(y_1,\\ldots,y_{b-1})+y_b.$$",
+      "id": "bipermutive-rules",
+      "lean_fragment": "∀ i : Fin k,\n        ∃ φ : (Fin (b - 1) → ZMod 2) → ZMod 2, ∀ y : Fin (b + 1) → ZMod 2,\n          rules i y = y ⟨0, by omega⟩ + φ (fun t => y ⟨t.1 + 1, by omega⟩) + y ⟨b, by omega⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the no-boundary cellular automaton by\n$$F_i\\colon\\mathbb F_2^{2b}\\to\\mathbb F_2^b,\\qquad F_i(x)_j=f_i(x_j,\\ldots,x_{j+b})\\quad(0\\le j<b).$$",
+      "id": "no-boundary-window",
+      "lean_fragment": "let ca (f : (Fin (b + 1) → ZMod 2) → ZMod 2)\n        (x : Fin (b + b) → ZMod 2) : Fin b → ZMod 2 :=\n      fun j => f fun t => x ⟨j.1 + t.1, by omega⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume the automata are pairwise orthogonal. For every $i\\ne h$, the map $x\\mapsto(F_i(x),F_h(x))$ is injective on $\\mathbb F_2^{2b}$. Splitting $x$ into its two halves gives the row and column indices of the two superposed Latin squares.",
+      "id": "pairwise-orthogonality",
+      "lean_fragment": "∀ i h : Fin k, i ≠ h →\n        ∀ r₁ c₁ r₂ c₂ : Fin b → ZMod 2, (r₁, c₁) ≠ (r₂, c₂) →\n          (ca (rules i) (Fin.append r₁ c₁), ca (rules h) (Fin.append r₁ c₁)) ≠\n            (ca (rules i) (Fin.append r₂ c₂), ca (rules h) (Fin.append r₂ c₂)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the automata in the assumptions below, form the binary array $A$ with one row for every input $x\\in\\mathbb F_2^{2b}$. Index the $kb$ columns by $(i,j)$, with one column for each output position $j$ of each automaton $F_i$. Set\n$$A_{x,(i,j)}=F_i(x)_j.$$",
+      "id": "array-rows-and-columns",
+      "lean_fragment": "∀ cols : Fin 3 → Fin k × Fin b, Function.Injective cols →\n      ∀ v : Fin 3 → ZMod 2,\n        Fintype.card {x : Fin (b + b) → ZMod 2 //\n          ∀ s : Fin 3, ca (rules (cols s).1) x (cols s).2 = v s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $A$ always have strength at least three? That is, for any three distinct columns, does each pattern $v\\in\\mathbb F_2^3$ occur in exactly $2^{2b}/2^3$ rows of their projection? If $kb<3$, the three-column condition is vacuous.",
+      "id": "strength-three",
+      "lean_fragment": "∀ cols : Fin 3 → Fin k × Fin b, Function.Injective cols →\n      ∀ v : Fin 3 → ZMod 2,\n        Fintype.card {x : Fin (b + b) → ZMod 2 //\n          ∀ s : Fin 3, ca (rules (cols s).1) x (cols s).2 = v s} =\n          Fintype.card (Fin (b + b) → ZMod 2) / 2 ^ 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-546437cbb39d34ab8d8860cd4bb45ceb26288399",
+  "reading": {
+    "en": {
+      "contribution": "This target formalizes the proposed lower bound for the full binary array of every admissible family of mutually orthogonal bipermutive no-boundary cellular automata.",
+      "credit": "Luca Mariot and Luca Manzoni constructed the arrays, proved strength two in Lemma Three, and posed the strength-three refinement in Section Five. Trureturing supplied the later formal proof.",
+      "motivation": "In the paper’s Boolean-function construction with at least three variables and distinct array rows, Lemma One translates uniformity on triples of columns into a correlation-immunity lower bound of three.",
+      "statement": "For the automata in the assumptions below, form the binary array $A$ with one row for every input $x\\in\\mathbb F_2^{2b}$. Index the $kb$ columns by $(i,j)$, with one column for each output position $j$ of each automaton $F_i$. Set\n$$A_{x,(i,j)}=F_i(x)_j.$$\n\nDoes $A$ always have strength at least three? That is, for any three distinct columns, does each pattern $v\\in\\mathbb F_2^3$ occur in exactly $2^{2b}/2^3$ rows of their projection? If $kb<3$, the three-column condition is vacuous.",
+      "title": "Do mutually orthogonal cellular automata always give a binary orthogonal array of strength at least three?"
+    },
+    "zh": {
+      "contribution": "本目标形式化原文提出的三阶强度下界，覆盖所有符合条件的相互正交、双端可置换、无边界元胞自动机族所生成的全行二元阵列。",
+      "credit": "卢卡·马里奥特和卢卡·曼佐尼提出了阵列构造，在引理三证明了强度二，并在第五节提出三阶强度问题。Trureturing 随后给出了形式化证明。",
+      "motivation": "对于原文中由互异的阵列行构造、且至少有三个变量的布尔函数，引理一把任意三列上的均匀性转化为至少三阶的相关免疫性。",
+      "statement": "用下述自动机构造二元阵列 $A$。对每个输入 $x\\in\\mathbb F_2^{2b}$ 各设一行。$kb$ 列以 $(i,j)$ 为指标，每列对应一个自动机 $F_i$ 的一个输出位置 $j$。令\n$$A_{x,(i,j)}=F_i(x)_j.$$\n\n$A$ 的强度是否总是至少为三？也就是说，任取互不相同的三列，投影到这三列后，每个模式 $v\\in\\mathbb F_2^3$ 是否都恰好出现于 $2^{2b}/2^3$ 行？若 $kb<3$，则没有三列可供选取，该条件自动成立。",
+      "title": "相互正交的元胞自动机所生成的二元正交阵列，强度总是至少为三吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-204707-3123-MutuallyOrthogonalCellularAutomataGiveStrengthThree",
+  "review_scope": {
+    "boundary_cases": "When there are fewer than three columns, there is no injective triple selection. Half-length one has an empty interior. With fewer than two automata the pairwise premise is vacuous.",
+    "correspondence": {
+      "conclusion": "For each choice of three different columns of the full array, all eight binary patterns occur equally often, with each count equal to the total number of rows divided by eight.",
+      "correspondence": "Finite rule indices and output-position indices give column pairs. The subtype of full input vectors that match a given pattern records its row fiber and implements the exact count.",
+      "definitions": "Definition One gives the no-boundary map. Page seven defines bipermutivity and orthogonality. Equation Seven and the orthogonal-array definition on page six specify the rows, columns, and pattern counts.",
+      "hypotheses": "The construction uses positive half-length, binary bipermutive rules with arbitrary central Boolean functions, and orthogonality for each pair of distinct rules.",
+      "reviewer": "site-review-SMfWLbfUKOh_9TssxSYwyIFZOFZtzPxGtg6eIptvAvc",
+      "scope": "The target addresses the explicitly posed strength-three refinement of Lemma Three. Lemma One connects it to the first research direction’s correlation-immunity question. Expurgation is the second research direction.",
+      "source_statement": "The first research direction in Section Five on page twelve of the July 2022 first arXiv version explicitly asks whether the array of Equation Seven always has strength at least three."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines all problem-specific operations within the proposition. The historical solution reference points to the pinned Trureturing theorem.",
+    "domains": "The proposition ranges over natural half-lengths and family sizes. The half-length is positive. Inputs, local windows, output vectors and patterns are finite tuples over the two-element field.",
+    "nonvacuity": "The diameter-three example on page eight supplies an orthogonal pair with half-length two, four columns and sixteen rows, so the conclusion makes a genuine count prediction.",
+    "preparer": "site-publication-546437cbb39d34ab8d8860cd4bb45ceb26288399",
+    "reviewer": "site-review-SMfWLbfUKOh_9TssxSYwyIFZOFZtzPxGtg6eIptvAvc",
+    "source_sha256": "52fe5557fcf058bf2f9ed84aabd38c9fbef7c1adb0be673958ec14930536ea52",
+    "target_digest": "b51ee01b37f3fcb49845739108c56caf54049f001491ae7cd7c2bd00103e16f5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Luca Mariot",
+      "Luca Manzoni"
+    ],
+    "locator": "arXiv:2207.08280v1, Section 5, page 12, first research direction, the unnumbered sentence proposing the strength-three refinement of Lemma 3.",
+    "path": "README.md",
+    "prior_credit": "Luca Mariot and Luca Manzoni established strength two in Lemma 3 and posed the strength-three question in Section 5. The later Lean proof appears in Trureturing as theorem result.",
+    "revision": "546437cbb39d34ab8d8860cd4bb45ceb26288399",
+    "sha256": "52fe5557fcf058bf2f9ed84aabd38c9fbef7c1adb0be673958ec14930536ea52"
+  },
+  "source_digest": "52fe5557fcf058bf2f9ed84aabd38c9fbef7c1adb0be673958ec14930536ea52",
+  "sources": {
+    "README.md": {
+      "sha256": "52fe5557fcf058bf2f9ed84aabd38c9fbef7c1adb0be673958ec14930536ea52"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (b k : ℕ) (rules : Fin k → (Fin (b + 1) → ZMod 2) → ZMod 2),\n    0 < b →\n    let ca (f : (Fin (b + 1) → ZMod 2) → ZMod 2)\n        (x : Fin (b + b) → ZMod 2) : Fin b → ZMod 2 :=\n      fun j => f fun t => x ⟨j.1 + t.1, by omega⟩\n    ((∀ i : Fin k,\n        ∃ φ : (Fin (b - 1) → ZMod 2) → ZMod 2, ∀ y : Fin (b + 1) → ZMod 2,\n          rules i y = y ⟨0, by omega⟩ + φ (fun t => y ⟨t.1 + 1, by omega⟩) + y ⟨b, by omega⟩) ∧\n      ∀ i h : Fin k, i ≠ h →\n        ∀ r₁ c₁ r₂ c₂ : Fin b → ZMod 2, (r₁, c₁) ≠ (r₂, c₂) →\n          (ca (rules i) (Fin.append r₁ c₁), ca (rules h) (Fin.append r₁ c₁)) ≠\n            (ca (rules i) (Fin.append r₂ c₂), ca (rules h) (Fin.append r₂ c₂))) →\n    ∀ cols : Fin 3 → Fin k × Fin b, Function.Injective cols →\n      ∀ v : Fin 3 → ZMod 2,\n        Fintype.card {x : Fin (b + b) → ZMod 2 //\n          ∀ s : Fin 3, ca (rules (cols s).1) x (cols s).2 = v s} =\n          Fintype.card (Fin (b + b) → ZMod 2) / 2 ^ 3\n",
+    "state": "preparing",
+    "target_digest": "b51ee01b37f3fcb49845739108c56caf54049f001491ae7cd7c2bd00103e16f5"
+  },
+  "target_id": "proposition"
+}
